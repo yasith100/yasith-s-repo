@@ -1,0 +1,231 @@
+/* =========================
+   GLOBAL RESET & VARIABLES
+========================= */
+:root {
+  --primary: #00ffd5;
+  --secondary: #7c7cff;
+  --dark: #0f172a;
+  --dark-light: #1e293b;
+  --text: #334155;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   BODY (BACKGROUND CHANGED)
+========================= */
+body {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #020024, #090979, #00d4ff);
+  color: var(--text);
+  min-height: 100vh;
+  animation: fadeIn 1s ease-in;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+  background: linear-gradient(120deg, var(--dark), var(--dark-light));
+  color: var(--white);
+  padding: 45px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(0,255,213,0.18), transparent 70%);
+  animation: glowMove 10s linear infinite;
+  pointer-events: none;
+}
+
+header h1 {
+  font-size: 36px;
+  letter-spacing: 3px;
+  position: relative;
+  z-index: 1;
+}
+
+header h1 i {
+  color: var(--primary);
+  margin-right: 10px;
+}
+
+/* =========================
+   NAVIGATION (ICONS + TEXT CENTER)
+========================= */
+nav {
+  margin-top: 25px;
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+  padding: 10px 14px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+nav a i {
+  color: var(--primary);
+  font-size: 20px;
+}
+
+/* underline animation */
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  background: var(--primary);
+  left: 0;
+  bottom: 0;
+  transition: width 0.4s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* =========================
+   MAIN SECTION
+========================= */
+section {
+  max-width: 1000px;
+  margin: 70px auto;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 55px;
+  border-radius: 20px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+  text-align: center;
+  animation: slideUp 1s ease;
+}
+
+section h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+  color: var(--dark);
+}
+
+section p {
+  font-size: 17px;
+  max-width: 650px;
+  margin: 0 auto 30px;
+  color: #475569;
+  line-height: 1.7;
+}
+
+/* =========================
+   PROFILE IMAGE
+========================= */
+section img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 6px solid var(--primary);
+  object-fit: cover;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+  transition: 0.4s ease;
+}
+
+section img:hover {
+  transform: scale(1.1) rotate(2deg);
+}
+
+/* =========================
+   ICON ROW (SKILLS / SOCIAL)
+========================= */
+.icons {
+  margin-top: 30px;
+}
+
+.icons i {
+  font-size: 42px;
+  margin: 0 15px;
+  color: var(--secondary);
+  transition: 0.3s ease;
+}
+
+.icons i:hover {
+  color: var(--primary);
+  transform: translateY(-10px) scale(1.1);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  background: linear-gradient(90deg, #020617, #000);
+  color: var(--white);
+  text-align: center;
+  padding: 22px;
+  font-size: 14px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes glowMove {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(60px,60px); }
+  100% { transform: translate(0,0); }
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 26px;
+  }
+
+  nav {
+    flex-direction: column;
+  }
+
+  section {
+    margin: 35px 15px;
+    padding: 30px;
+  }
+
+  section img {
+    width: 160px;
+    height: 160px;
+  }
+}
